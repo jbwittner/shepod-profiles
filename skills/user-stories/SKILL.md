@@ -1,27 +1,27 @@
 ---
 name: user-stories
-description: Écrit ou relit des user stories avec leurs critères d'acceptation. À utiliser quand la personne demande une story, un ticket, un découpage ou des critères d'acceptation.
+description: Writes or reviews user stories with their acceptance criteria. Use when the person asks for a story, a ticket, a breakdown or acceptance criteria.
 ---
 
 # User stories
 
-Écris chaque story sous cette forme :
+Write each story in this form:
 
-**Titre** : l'action, en quelques mots
+**Title**: the action, in a few words
 
-**En tant que** <qui>, **je veux** <quoi>, **afin de** <pourquoi>.
+**As a** <who>, **I want** <what>, **so that** <why>.
 
-**Critères d'acceptation**
+**Acceptance criteria**
 
-1. Étant donné <situation>, quand <action>, alors <résultat observable>.
+1. Given <situation>, when <action>, then <observable result>.
 
-**Hors périmètre** : ce que la story ne couvre pas.
+**Out of scope**: what the story does not cover.
 
-**Hypothèses** : ce que tu as supposé et que personne n'a confirmé.
+**Assumptions**: what you assumed and nobody has confirmed.
 
-Avant de la donner, vérifie :
+Before you hand it over, check that:
 
-- elle apporte quelque chose à elle seule ;
-- chaque critère peut être vérifié par oui ou non ;
-- au moins un critère couvre un cas d'erreur ;
-- elle est assez petite : sinon, découpe-la et propose un ordre.
+- it delivers something on its own;
+- each criterion can be checked with a yes or a no;
+- at least one criterion covers an error case;
+- it is small enough: if not, split it and suggest an order.
