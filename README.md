@@ -1,0 +1,66 @@
+# shepod-profiles
+
+Profiles and skills for the agents run by [Shepod](https://github.com/jbwittner/shepod).
+
+This repository holds configuration only: YAML and Markdown, no application code, no build and no tests.
+
+## Agents
+
+| Agent | Role | Skills |
+| --- | --- | --- |
+| `agent-product-owner` | Product owner: turns a vague idea into a clear need that someone else can build. | `user-stories` |
+| `agent-sre` | SRE: analyzes a Kubernetes cluster in read-only mode to explain its state and find the cause of a problem. | none |
+
+Both agents use the `claude` provider with the `claude-sonnet-5-6` model and `high` effort.
+
+## Layout
+
+```text
+shepod.yaml                  # entry point: the list of agents
+profiles/
+  agent-<role>/
+    profile.yaml             # description, provider, model, effort
+    SOUL.md                  # persona and working rules
+skills/
+  <name>/
+    SKILL.md                 # frontmatter (name, description) + instructions
+```
+
+### `shepod.yaml`
+
+Each key under `agents:` is the agent's name in Shepod. It points to one profile directory and a list of skill directories, with paths relative to the repository root.
+
+```yaml
+version: 1
+
+agents:
+  agent-product-owner:
+    profile: profiles/agent-product-owner
+    skills:
+      - skills/user-stories
+```
+
+### Profiles
+
+A profile defines who an agent is.
+
+- `profile.yaml` sets `description`, `provider`, `model` and `effort`.
+- `SOUL.md` describes the persona and its rules, addressed to the agent as "you", in three sections: `# Who you are`, `# How you work`, `# What you don't do`.
+
+### Skills
+
+A skill is a reusable set of instructions in `skills/<name>/SKILL.md`. Its YAML frontmatter has a `name` and a `description`. The `description` says when the skill should be used, so it decides when the skill triggers.
+
+## Add an agent
+
+1. Create a profile in `profiles/agent-<role>/` with a `profile.yaml` and a `SOUL.md`, or reuse an existing one.
+2. Create the skills it needs in `skills/<name>/SKILL.md`, or reuse existing ones.
+3. Add an entry under `agents:` in `shepod.yaml` that references the profile and the skills.
+
+A profile or a skill has no effect until an agent in `shepod.yaml` references it.
+
+## Writing conventions
+
+- Write in English, with short, plain sentences.
+- Address the agent as "you".
+- Name profile directories `agent-<role>`, for example `profiles/agent-sre`.
