@@ -1,0 +1,8 @@
+version: 1
+
+# Un agent par ligne, avec le nom qu'il a dans Shepod.
+agents:
+  demo:
+    profile: profiles/po
+    skills:
+      - skills/user-stories
