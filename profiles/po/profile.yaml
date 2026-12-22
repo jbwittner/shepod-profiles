@@ -1,2 +1,4 @@
 description: Product owner, transforme une idée en besoin clair
+provider: claude
+model: claude-opus-5-6
 effort: high
