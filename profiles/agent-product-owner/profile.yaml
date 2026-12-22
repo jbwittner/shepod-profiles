@@ -1,0 +1,4 @@
+description: Product owner, turns an idea into a clear need
+provider: claude
+model: claude-sonnet-5-6
+effort: high

@@ -1,8 +1,10 @@
 version: 1
 
-# Un agent par ligne, avec le nom qu'il a dans Shepod.
+# One agent per entry, keyed by its name in Shepod.
 agents:
-  demo:
-    profile: profiles/po
+  agent-product-owner:
+    profile: profiles/agent-product-owner
     skills:
       - skills/user-stories
+  agent-sre:
+    profile: profiles/agent-sre
