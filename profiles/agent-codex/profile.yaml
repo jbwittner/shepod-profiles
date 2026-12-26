@@ -1,3 +1,4 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/jbwittner/shepod/main/schemas/profile.v2.schema.json
-description: General-purpose agent run by Codex
+description: Developer, writes and tests code with Codex
 effort: high
+maxTurns: 150
