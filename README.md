@@ -11,7 +11,7 @@ This repository holds configuration only: YAML and Markdown, no application code
 | `agent-product-owner` | Product owner: turns a vague idea into a clear need that someone else can build. | `user-stories` |
 | `agent-sre` | SRE: analyzes a Kubernetes cluster in read-only mode to explain its state and find the cause of a problem. | none |
 
-Both agents use the `claude` provider with the `claude-sonnet-5-6` model and `high` effort.
+Both agents use `high` effort. Their provider and model are variables of each agent, not settings of this repository: `SHEPOD_PROVIDER=claude-code` and `SHEPOD_MODEL=claude-sonnet-5-6`.
 
 ## Layout
 
@@ -19,7 +19,7 @@ Both agents use the `claude` provider with the `claude-sonnet-5-6` model and `hi
 shepod.yaml                  # entry point: the list of agents
 profiles/
   agent-<role>/
-    profile.yaml             # description, provider, model, effort
+    profile.yaml             # description, effort
     SOUL.md                  # persona and working rules
 skills/
   <name>/
@@ -31,7 +31,7 @@ skills/
 Each key under `agents:` is the agent's name in Shepod. It points to one profile directory and a list of skill directories, with paths relative to the repository root.
 
 ```yaml
-version: 1
+version: 2
 
 agents:
   agent-product-owner:
@@ -44,7 +44,7 @@ agents:
 
 A profile defines who an agent is.
 
-- `profile.yaml` sets `description`, `provider`, `model` and `effort`.
+- `profile.yaml` sets `description` and `effort`.
 - `SOUL.md` describes the persona and its rules, addressed to the agent as "you", in three sections: `# Who you are`, `# How you work`, `# What you don't do`.
 
 ### Skills

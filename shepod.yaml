@@ -1,4 +1,5 @@
-version: 1
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jbwittner/shepod/main/schemas/shepod.v2.schema.json
+version: 2
 
 # One agent per entry, keyed by its name in Shepod.
 agents:
