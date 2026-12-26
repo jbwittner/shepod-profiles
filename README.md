@@ -8,10 +8,11 @@ This repository holds configuration only: YAML and Markdown, no application code
 
 | Agent | Role | Skills |
 | --- | --- | --- |
+| `demo` | General-purpose agent, without a persona. | none |
 | `agent-product-owner` | Product owner: turns a vague idea into a clear need that someone else can build. | `user-stories` |
 | `agent-sre` | SRE: analyzes a Kubernetes cluster in read-only mode to explain its state and find the cause of a problem. | none |
 
-Both agents use `high` effort. Their provider and model are variables of each agent, not settings of this repository: `SHEPOD_PROVIDER=claude-code` and `SHEPOD_MODEL=claude-sonnet-5-6`.
+Every agent uses `high` effort. The provider and the model are variables of each agent, not settings of this repository. For `agent-product-owner` and `agent-sre`: `SHEPOD_PROVIDER=claude-code` and `SHEPOD_MODEL=claude-sonnet-5-6`.
 
 ## Layout
 
