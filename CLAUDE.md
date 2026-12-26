@@ -10,7 +10,7 @@ Configuration for agents run by Shepod: no application code, no build, no tests.
 
 - `shepod.yaml` is the entry point. Under `agents:`, each key is the agent's name in Shepod, and it points to one `profile` directory and a list of `skills` directories (paths relative to the repository root).
 - `profiles/<name>/` defines who an agent is:
-  - `profile.yaml`: `description`, `effort`. The provider and the model are not here: they are the `SHEPOD_PROVIDER` and `SHEPOD_MODEL` variables of each agent.
+  - `profile.yaml`: `description`, `provider`, `model`, `effort`.
   - `SOUL.md`: the agent's persona and working rules (who you are, how you work, what you don't do), addressed to the agent in the second person ("You…").
 - `skills/<name>/SKILL.md`: a reusable skill with YAML frontmatter (`name`, `description`) followed by instructions. The `description` says when the skill should be used, so it decides when the skill triggers.
 
