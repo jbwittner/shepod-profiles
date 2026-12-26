@@ -9,6 +9,7 @@ This repository holds configuration only: YAML and Markdown, no application code
 | Agent | Role | Skills |
 | --- | --- | --- |
 | `demo` | General-purpose agent, without a persona. | none |
+| `agent-codex` | General-purpose agent run by Codex, with a ChatGPT account. | none, Codex cannot apply them yet |
 | `agent-product-owner` | Product owner: turns a vague idea into a clear need that someone else can build. | `user-stories` |
 | `agent-sre` | SRE: analyzes a Kubernetes cluster in read-only mode to explain its state and find the cause of a problem. | none |
 

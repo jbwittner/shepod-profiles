@@ -5,6 +5,9 @@ version: 2
 agents:
   demo:
     profile: profiles/agent-demo
+  # Run by Codex, which cannot apply SOUL.md, skills, sub-agents, maxTurns or read-only yet.
+  agent-codex:
+    profile: profiles/agent-codex
   agent-product-owner:
     profile: profiles/agent-product-owner
     skills:
