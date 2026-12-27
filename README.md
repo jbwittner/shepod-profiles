@@ -9,7 +9,7 @@ This repository holds configuration only: YAML and Markdown, no application code
 | Agent | Role | Skills |
 | --- | --- | --- |
 | `demo` | General-purpose agent, without a persona. | none |
-| `agent-codex` | Developer: writes and tests code. Run by Codex, with a ChatGPT account. | `bug-fixing`, `commit-messages` |
+| `agent-codex` | Developer: writes and tests code. Run by Codex, with a ChatGPT account. Its sub-agent `code-reviewer` reviews a change. | `bug-fixing`, `commit-messages` |
 | `agent-product-owner` | Product owner: turns a vague idea into a clear need that someone else can build. | `user-stories` |
 | `agent-sre` | SRE: analyzes a Kubernetes cluster in read-only mode to explain its state and find the cause of a problem. | none |
 
@@ -23,6 +23,7 @@ profiles/
   agent-<role>/
     profile.yaml             # description, effort, maxTurns
     SOUL.md                  # persona and working rules
+    agents/<name>.md         # its sub-agents, optional
 skills/
   <name>/
     SKILL.md                 # frontmatter (name, description) + instructions
@@ -48,6 +49,7 @@ A profile defines who an agent is.
 
 - `profile.yaml` sets `description` and `effort`, and may limit the steps of one message with `maxTurns`.
 - `SOUL.md` describes the persona and its rules, addressed to the agent as "you", in three sections: `# Who you are`, `# How you work`, `# What you don't do`.
+- `agents/<name>.md` describes a sub-agent: a frontmatter (`name`, `description`), then its instructions. For an agent run by Codex, only `name`, `description`, `model` and `effort` are allowed.
 
 ### Skills
 
