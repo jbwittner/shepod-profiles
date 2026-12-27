@@ -5,7 +5,7 @@ version: 2
 agents:
   demo:
     profile: profiles/agent-demo
-  # Run by Codex, which cannot apply sub-agents or read-only yet.
+  # Run by Codex, which cannot apply tools, maxTurns or skills of a sub-agent yet.
   agent-codex:
     profile: profiles/agent-codex
     skills:
