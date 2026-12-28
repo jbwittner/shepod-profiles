@@ -11,6 +11,12 @@ agents:
     skills:
       - skills/bug-fixing
       - skills/commit-messages
+  # Works on GitHub through a GitHub App.
+  agent-dev:
+    profile: profiles/agent-dev
+    skills:
+      - skills/bug-fixing
+      - skills/commit-messages
   agent-product-owner:
     profile: profiles/agent-product-owner
     skills:
