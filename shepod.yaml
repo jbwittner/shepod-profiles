@@ -12,9 +12,11 @@ agents:
       - skills/gitops-app
       - skills/gitops-audit
       - skills/renovate-review
+      - skills/shepod-report
 
   # Develops jbwittner/shepod, from its own virtual machine.
   mimiron:
     profile: profiles/agent-mimiron
     skills:
       - skills/commit-messages
+      - skills/shepod-report

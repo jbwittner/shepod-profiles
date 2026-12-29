@@ -8,8 +8,8 @@ This repository holds configuration: YAML and Markdown, and the Docker image of 
 
 | Agent | Role | Skills |
 | --- | --- | --- |
-| `tyr` | Keeper of `homelab_gitops`: reads the clusters, and changes them only through pull requests, as the bot of a GitHub App. | `cluster-diagnosis`, `commit-messages`, `gitops-app`, `gitops-audit`, `renovate-review` |
-| `mimiron` | Developer of `shepod`: works in its own virtual machine, tests its changes there, and delivers them through pull requests. | `commit-messages` |
+| `tyr` | Keeper of `homelab_gitops`: reads the clusters, and changes them only through pull requests, as the bot of a GitHub App. | `cluster-diagnosis`, `commit-messages`, `gitops-app`, `gitops-audit`, `renovate-review`, `shepod-report` |
+| `mimiron` | Developer of `shepod`: works in its own virtual machine, tests its changes there, and delivers them through pull requests. | `commit-messages`, `shepod-report` |
 
 Every agent uses `high` effort. The provider and the model are variables of each agent, not settings of this repository.
 
