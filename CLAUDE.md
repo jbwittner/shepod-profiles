@@ -19,5 +19,5 @@ A profile and a skill only take effect once an agent in `shepod.yaml` references
 ## Writing conventions
 
 - Write profiles and skills in English, with short, plain sentences, addressing the agent as "you".
-- Name profile directories `agent-<role>`, for example `profiles/agent-sre`.
-- Keep `SOUL.md` structured with the same three sections as `profiles/agent-product-owner/SOUL.md`: `# Who you are`, `# How you work`, `# What you don't do`.
+- Name profile directories `agent-<role>`, for example `profiles/agent-tyr`.
+- Keep `SOUL.md` structured with the same three sections as `profiles/agent-tyr/SOUL.md`: `# Who you are`, `# How you work`, `# What you don't do`.

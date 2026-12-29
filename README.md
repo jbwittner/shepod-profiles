@@ -8,14 +8,9 @@ This repository holds configuration only: YAML and Markdown, no application code
 
 | Agent | Role | Skills |
 | --- | --- | --- |
-| `demo` | General-purpose agent, without a persona. | none |
-| `agent-codex` | Developer: writes and tests code. Run by Codex, with a ChatGPT account. Its sub-agent `code-reviewer` reviews a change. | `bug-fixing`, `commit-messages` |
-| `agent-dev` | Developer on GitHub: clones a repository, changes it and opens a pull request, as the bot of a GitHub App. | `bug-fixing`, `commit-messages` |
-| `agent-product-owner` | Product owner: turns a vague idea into a clear need that someone else can build. | `user-stories` |
-| `agent-sre` | SRE: analyzes a Kubernetes cluster in read-only mode to explain its state and find the cause of a problem. | none |
 | `tyr` | Keeper of `homelab_gitops`: reads the clusters, and changes them only through pull requests, as the bot of a GitHub App. | `cluster-diagnosis`, `commit-messages`, `gitops-app`, `gitops-audit`, `renovate-review` |
 
-Every agent uses `high` effort. The provider and the model are variables of each agent, not settings of this repository. For `agent-dev`, `agent-product-owner` and `agent-sre`: `SHEPOD_PROVIDER=claude-code` and `SHEPOD_MODEL=claude-sonnet-5-6`.
+Every agent uses `high` effort. The provider and the model are variables of each agent, not settings of this repository.
 
 ## Layout
 
@@ -39,10 +34,11 @@ Each key under `agents:` is the agent's name in Shepod. It points to one profile
 version: 2
 
 agents:
-  agent-product-owner:
-    profile: profiles/agent-product-owner
+  tyr:
+    profile: profiles/agent-tyr
     skills:
-      - skills/user-stories
+      - skills/cluster-diagnosis
+      - skills/gitops-app
 ```
 
 ### Profiles
@@ -69,4 +65,4 @@ A profile or a skill has no effect until an agent in `shepod.yaml` references it
 
 - Write in English, with short, plain sentences.
 - Address the agent as "you".
-- Name profile directories `agent-<role>`, for example `profiles/agent-sre`.
+- Name profile directories `agent-<role>`, for example `profiles/agent-tyr`.
