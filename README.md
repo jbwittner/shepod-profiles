@@ -13,6 +13,7 @@ This repository holds configuration only: YAML and Markdown, no application code
 | `agent-dev` | Developer on GitHub: clones a repository, changes it and opens a pull request, as the bot of a GitHub App. | `bug-fixing`, `commit-messages` |
 | `agent-product-owner` | Product owner: turns a vague idea into a clear need that someone else can build. | `user-stories` |
 | `agent-sre` | SRE: analyzes a Kubernetes cluster in read-only mode to explain its state and find the cause of a problem. | none |
+| `tyr` | Keeper of `homelab_gitops`: reads the clusters, and changes them only through pull requests, as the bot of a GitHub App. Its profile is `agent-gitops`. | `cluster-diagnosis`, `commit-messages`, `gitops-app`, `gitops-audit`, `renovate-review` |
 
 Every agent uses `high` effort. The provider and the model are variables of each agent, not settings of this repository. For `agent-dev`, `agent-product-owner` and `agent-sre`: `SHEPOD_PROVIDER=claude-code` and `SHEPOD_MODEL=claude-sonnet-5-6`.
 
