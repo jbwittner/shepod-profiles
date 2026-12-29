@@ -2,7 +2,7 @@
 
 Profiles and skills for the agents run by [Shepod](https://github.com/jbwittner/shepod).
 
-This repository holds configuration only: YAML and Markdown, no application code, no build and no tests.
+This repository holds configuration: YAML and Markdown, and the Docker image of an agent that needs its own tools. There is no application code.
 
 ## Agents
 
@@ -24,6 +24,9 @@ profiles/
 skills/
   <name>/
     SKILL.md                 # frontmatter (name, description) + instructions
+images/
+  agent-<role>/
+    Dockerfile               # Shepod's agent image + the tools of this agent, optional
 ```
 
 ### `shepod.yaml`
@@ -52,6 +55,16 @@ A profile defines who an agent is.
 ### Skills
 
 A skill is a reusable set of instructions in `skills/<name>/SKILL.md`. Its YAML frontmatter has a `name` and a `description`. The `description` says when the skill should be used, so it decides when the skill triggers.
+
+### Images
+
+An agent runs on Shepod's image, `ghcr.io/jbwittner/shepod-agent`. One that needs more tools has its own, in `images/agent-<role>/Dockerfile`. Shepod does not read this folder.
+
+| Image | Adds |
+| --- | --- |
+| `ghcr.io/jbwittner/shepod-agent-tyr` | `kubectl`, and `helm` in the version of ArgoCD |
+
+`.github/workflows/images.yml` builds the image on each pull request that changes it, and publishes it from `main` with the tag `main-<date>-<sha>`. A profile applies as soon as it is on `main`, but an image must also be deployed: deploy a tool before the profile or skill that uses it.
 
 ## Add an agent
 
