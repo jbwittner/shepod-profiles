@@ -25,7 +25,7 @@ agents:
     profile: profiles/agent-sre
   # Works on homelab_gitops through its own GitHub App, and reads the clusters.
   tyr:
-    profile: profiles/agent-gitops
+    profile: profiles/tyr
     skills:
       - skills/cluster-diagnosis
       - skills/commit-messages
