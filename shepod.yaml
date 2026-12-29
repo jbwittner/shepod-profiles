@@ -14,7 +14,7 @@ agents:
       - skills/renovate-review
 
   # Develops jbwittner/shepod, from its own virtual machine.
-  mimir:
-    profile: profiles/agent-mimir
+  mimiron:
+    profile: profiles/agent-mimiron
     skills:
       - skills/commit-messages
