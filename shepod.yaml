@@ -3,26 +3,6 @@ version: 2
 
 # One agent per entry, keyed by its name in Shepod.
 agents:
-  demo:
-    profile: profiles/agent-demo
-  # Run by Codex, which cannot apply tools, maxTurns or skills of a sub-agent yet.
-  agent-codex:
-    profile: profiles/agent-codex
-    skills:
-      - skills/bug-fixing
-      - skills/commit-messages
-  # Works on GitHub through a GitHub App.
-  agent-dev:
-    profile: profiles/agent-dev
-    skills:
-      - skills/bug-fixing
-      - skills/commit-messages
-  agent-product-owner:
-    profile: profiles/agent-product-owner
-    skills:
-      - skills/user-stories
-  agent-sre:
-    profile: profiles/agent-sre
   # Works on homelab_gitops through its own GitHub App, and reads the clusters.
   tyr:
     profile: profiles/agent-tyr

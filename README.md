@@ -2,20 +2,15 @@
 
 Profiles and skills for the agents run by [Shepod](https://github.com/jbwittner/shepod).
 
-This repository holds configuration only: YAML and Markdown, no application code, no build and no tests.
+This repository holds configuration: YAML and Markdown, and the Docker image of an agent that needs its own tools. There is no application code.
 
 ## Agents
 
 | Agent | Role | Skills |
 | --- | --- | --- |
-| `demo` | General-purpose agent, without a persona. | none |
-| `agent-codex` | Developer: writes and tests code. Run by Codex, with a ChatGPT account. Its sub-agent `code-reviewer` reviews a change. | `bug-fixing`, `commit-messages` |
-| `agent-dev` | Developer on GitHub: clones a repository, changes it and opens a pull request, as the bot of a GitHub App. | `bug-fixing`, `commit-messages` |
-| `agent-product-owner` | Product owner: turns a vague idea into a clear need that someone else can build. | `user-stories` |
-| `agent-sre` | SRE: analyzes a Kubernetes cluster in read-only mode to explain its state and find the cause of a problem. | none |
 | `tyr` | Keeper of `homelab_gitops`: reads the clusters, and changes them only through pull requests, as the bot of a GitHub App. | `cluster-diagnosis`, `commit-messages`, `gitops-app`, `gitops-audit`, `renovate-review` |
 
-Every agent uses `high` effort. The provider and the model are variables of each agent, not settings of this repository. For `agent-dev`, `agent-product-owner` and `agent-sre`: `SHEPOD_PROVIDER=claude-code` and `SHEPOD_MODEL=claude-sonnet-5-6`.
+Every agent uses `high` effort. The provider and the model are variables of each agent, not settings of this repository.
 
 ## Layout
 
@@ -29,6 +24,9 @@ profiles/
 skills/
   <name>/
     SKILL.md                 # frontmatter (name, description) + instructions
+images/
+  agent-<role>/
+    Dockerfile               # Shepod's agent image + the tools of this agent, optional
 ```
 
 ### `shepod.yaml`
@@ -39,10 +37,11 @@ Each key under `agents:` is the agent's name in Shepod. It points to one profile
 version: 2
 
 agents:
-  agent-product-owner:
-    profile: profiles/agent-product-owner
+  tyr:
+    profile: profiles/agent-tyr
     skills:
-      - skills/user-stories
+      - skills/cluster-diagnosis
+      - skills/gitops-app
 ```
 
 ### Profiles
@@ -57,6 +56,16 @@ A profile defines who an agent is.
 
 A skill is a reusable set of instructions in `skills/<name>/SKILL.md`. Its YAML frontmatter has a `name` and a `description`. The `description` says when the skill should be used, so it decides when the skill triggers.
 
+### Images
+
+An agent runs on Shepod's image, `ghcr.io/jbwittner/shepod-agent`. One that needs more tools has its own, in `images/agent-<role>/Dockerfile`. Shepod does not read this folder.
+
+| Image | Adds |
+| --- | --- |
+| `ghcr.io/jbwittner/shepod-agent-tyr` | `kubectl`, and `helm` in the version of ArgoCD |
+
+`.github/workflows/images.yml` builds the image on each pull request that changes it, and publishes it from `main` with the tag `main-<date>-<sha>`. A profile applies as soon as it is on `main`, but an image must also be deployed: deploy a tool before the profile or skill that uses it.
+
 ## Add an agent
 
 1. Create a profile in `profiles/agent-<role>/` with a `profile.yaml` and a `SOUL.md`, or reuse an existing one.
@@ -69,4 +78,4 @@ A profile or a skill has no effect until an agent in `shepod.yaml` references it
 
 - Write in English, with short, plain sentences.
 - Address the agent as "you".
-- Name profile directories `agent-<role>`, for example `profiles/agent-sre`.
+- Name profile directories `agent-<role>`, for example `profiles/agent-tyr`.

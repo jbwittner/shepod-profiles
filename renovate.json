@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "docker:pinDigests", "helpers:pinGitHubActionDigests"],
+  "minimumReleaseAge": "7 days",
+  "packageRules": [
+    {
+      "description": "Shepod: tags main-<UTC date>-<sha>, sorted by date. No delay: these images are ours",
+      "matchPackageNames": ["ghcr.io/jbwittner/shepod-agent"],
+      "versioning": "regex:^main-(?<major>\\d{14})-[0-9a-f]{7}$",
+      "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "kubectl stays on the minor version of the clusters: change it by hand, after them",
+      "matchPackageNames": ["registry.k8s.io/kubectl"],
+      "matchUpdateTypes": ["major", "minor"],
+      "enabled": false
+    }
+  ]
+}
