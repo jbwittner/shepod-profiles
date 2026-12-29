@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jbwittner/shepod/main/schemas/profile.v2.schema.json
+description: Mimiron, developer of Shepod, works in a VM and delivers through pull requests
+effort: high
